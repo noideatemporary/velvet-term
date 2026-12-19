@@ -82,6 +82,16 @@ def fast_mul10(x: u32 in 0..10000) refines ref_mul10 -> u32 =
 ```
 If `fast_mul10` disagrees with `ref_mul10` on even a single input, Wall 1 rejects compilation with the exact diverging input.
 
+### Recursive Termination Proofs (`decreases`)
+Prove recursive functions strictly decrease a well-founded measure on every recursive call path:
+```velvet
+def gcd(a: u32 in 1..10000, b: u32 in 0..10000) -> u32
+    decreases b
+=
+    if b == 0 then a else gcd(b, a % b)
+```
+Infinite recursion (`f(n) -> f(n + 1)`) or missing base cases (`f(n) -> f(n - 1)`) are rejected at compile time with the exact non-terminating witness.
+
 ### Composable Modifiers (`modifier` / `proceed` / `with`)
 Wrap functions with reusable, Wall-1 verified behavior or invariant laws:
 ```velvet
