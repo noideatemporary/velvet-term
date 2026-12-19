@@ -1,0 +1,682 @@
+# Velvet Trust-Boundary & Axiom Receipt (Stage 10G)
+
+[SUMMARY]
+proved_defs: 17
+proved_forbids: 28
+proved_refines: 0
+modifiers: 3
+cap_io_fns: 179
+ffi_call_sites: 242
+raw_ptr_sites: 1097
+trust_fns: 0
+verdict: AUDIT_AXIOMS_BELOW
+
+[WALL1_PROVED]
+MODIFIER CpuPortable
+MODIFIER GpuPortable
+MODIFIER OsWindow
+ENSURES spv_word_in_bounds
+FORBID spv_word_oob
+ENSURES hw_cpu_allow_avx2
+ENSURES vt_clamp_col
+FORBID vt_col_oob
+ENSURES vt_clamp_row
+FORBID vt_row_oob
+ENSURES vt_hot_row
+FORBID vt_hot_row_oob
+ENSURES vt_cell_idx
+FORBID vt_cell_oob
+ENSURES vt_sgr_ch
+FORBID vt_sgr_ch_oob
+ENSURES vt_gpool_slot
+FORBID vt_gpool_oob
+FORBID vt_init
+FORBID vt_feed
+ENSURES hw_gpu_is_intel_hasvk
+ENSURES hw_gpu_route_icd
+ENSURES hw_gpu_need_fallback
+ENSURES os_win_pick_backend
+FORBID load_libs
+FORBID load_libs
+FORBID load_libs
+FORBID load_libs
+FORBID load_libs
+FORBID vk_init_surface_swap
+FORBID vk_init_surface_swap
+FORBID vk_init_surface_swap
+FORBID vk_init_surface_swap
+FORBID run_interactive
+FORBID run_interactive
+FORBID run_interactive
+FORBID run_interactive
+FORBID run_interactive
+FORBID main
+FORBID main
+FORBID main
+FORBID main
+FORBID main
+
+[WALL2_CAP_IO]
+CAP_IO spv_reset
+CAP_IO spv_id
+CAP_IO spv_begin_module
+CAP_IO spv_end_module
+CAP_IO spv_type_void
+CAP_IO spv_type_bool
+CAP_IO spv_type_int
+CAP_IO spv_type_float
+CAP_IO spv_type_vec
+CAP_IO spv_type_ptr
+CAP_IO spv_type_fn0
+CAP_IO spv_const_u32
+CAP_IO spv_var
+CAP_IO spv_load
+CAP_IO spv_store
+CAP_IO spv_unop
+CAP_IO spv_binop
+CAP_IO spv_label
+CAP_IO spv_validate
+CAP_IO spv_w
+CAP_IO spv_op
+CAP_IO spv_op1
+CAP_IO spv_op2
+CAP_IO spv_op3
+CAP_IO spv_op4
+CAP_IO spv_op5
+CAP_IO spv_hdr
+CAP_IO spv_emit_unpack_uvec2
+CAP_IO spv_emit_term_vert
+CAP_IO spv_emit_term_frag
+CAP_IO spv_emit_term_vert_fs
+CAP_IO spv_emit_term_frag_fs
+CAP_IO spv_emit_term_vert_v4
+CAP_IO spv_emit_term_frag_v4
+CAP_IO hw_fill_u64
+CAP_IO hw_ascii_blast
+CAP_IO vt_is_zero_width
+CAP_IO vt_is_wide
+CAP_IO vt_gpool_alloc
+CAP_IO vt_gpool_append
+CAP_IO vt_reply_push
+CAP_IO vt_reply_push_u32
+CAP_IO vt_reply_push_hex4
+CAP_IO vt_reply_push_hex4_lo
+CAP_IO vt_pal_reset_one
+CAP_IO vt_rebuild_style
+CAP_IO vt_init
+CAP_IO vt_row_expand_compact
+CAP_IO vt_row_materialize_left
+CAP_IO vt_materialize_visible_starts
+CAP_IO vt_scroll_up
+CAP_IO vt_scroll_down
+CAP_IO vt_resize
+CAP_IO vt_materialize_visible
+CAP_IO vt_get_visible_cell
+CAP_IO vt_get_visible_attr
+CAP_IO vt_color256_rgb
+CAP_IO vt_apply_sgr
+CAP_IO vt_put_unicode
+CAP_IO vt_push_da1
+CAP_IO vt_push_da2
+CAP_IO vt_exec_decrqm
+CAP_IO vt_exec_decdsr
+CAP_IO vt_row_ensure_len
+CAP_IO vt_exec_rect
+CAP_IO vt_exec_dcs
+CAP_IO vt_hex_val
+CAP_IO vt_scale_hex
+CAP_IO vt_parse_frac16
+CAP_IO vt_osc_set_color
+CAP_IO vt_osc_reply_color
+CAP_IO vt_exec_osc
+CAP_IO vt_save_cursor
+CAP_IO vt_restore_cursor
+CAP_IO vt_exec_winops
+CAP_IO vt_exec_decset
+CAP_IO vt_exec_csi
+CAP_IO vt_exec_esc
+CAP_IO vt_exec_decaln
+CAP_IO vt_feed_decstbm_ascii
+CAP_IO vt_avx_blast_ow
+CAP_IO vt_parse_rgb
+CAP_IO vt_scroll_crlf_4reg
+CAP_IO vt_ascii_flood_compact
+CAP_IO vt_utf8_bmp_fast
+CAP_IO vt_utf8_scroll_4reg
+CAP_IO vt_avx_blast_live
+CAP_IO vt_feed_ascii_scroll
+CAP_IO vt_feed_ascii_fast
+CAP_IO vt_csi_loop_4reg
+CAP_IO vt_feed_csi_fast
+CAP_IO vt_utf8_cjk_run
+CAP_IO vt_utf8_box_run
+CAP_IO vt_feed_utf8_fast
+CAP_IO vt_feed
+CAP_IO hw_gpu_read_sysfs_hex16
+CAP_IO hw_gpu_prepare_env
+CAP_IO hw_gpu_fallback_unpin
+CAP_IO os_cstr_eq
+CAP_IO os_ev_push
+CAP_IO wl_cb_kb_keymap
+CAP_IO wl_cb_kb_key
+CAP_IO wl_cb_kb_mods
+CAP_IO wl_cb_seat_caps
+CAP_IO wl_cb_wm_ping
+CAP_IO wl_cb_xdg_surf_cfg
+CAP_IO wl_cb_reg_global
+CAP_IO os_win_open_wayland
+CAP_IO os_win_poll_wayland
+CAP_IO os_win_detect_backend
+CAP_IO os_win_create_vk_surface
+CAP_IO call0
+CAP_IO call1
+CAP_IO call2
+CAP_IO call3
+CAP_IO call4
+CAP_IO call5
+CAP_IO call_fa
+CAP_IO vt_lock
+CAP_IO vt_unlock
+CAP_IO zero_a
+CAP_IO zero_512
+CAP_IO wa32
+CAP_IO wa64
+CAP_IO ra32
+CAP_IO ra64
+CAP_IO wb32
+CAP_IO wb64
+CAP_IO wc32
+CAP_IO wc64
+CAP_IO wd32
+CAP_IO wd64
+CAP_IO we32
+CAP_IO we64
+CAP_IO wf32
+CAP_IO wf64
+CAP_IO rx32
+CAP_IO rx64
+CAP_IO init_child_env
+CAP_IO print_u64
+CAP_IO fail
+CAP_IO load_libs
+CAP_IO atlas_raster_slot
+CAP_IO atlas_ensure_ft
+CAP_IO atlas_ensure_bold
+CAP_IO atlas_ensure_cjk
+CAP_IO atlas_init
+CAP_IO atlas_resolve
+CAP_IO vk_find_mem
+CAP_IO vk_upload_atlas_gpu
+CAP_IO vk_build_graphics_pipeline
+CAP_IO vk_create_swapchain_fbs
+CAP_IO vk_record_static_cbufs
+CAP_IO vk_recreate_swapchain
+CAP_IO vk_init_surface_swap
+CAP_IO vk_init_resources
+CAP_IO vk_init_pipeline
+CAP_IO vk_init_all
+CAP_IO sel_contains
+CAP_IO vk_upload_grid
+CAP_IO vk_present_frame
+CAP_IO vk_render_frame
+CAP_IO clip_push_utf8
+CAP_IO copy_selection_to_clipboard
+CAP_IO build_pts_path
+CAP_IO pty_set_winsize
+CAP_IO pty_open_master
+CAP_IO pty_io_worker
+CAP_IO bench_pty_one
+CAP_IO bench_pty_all
+CAP_IO bench_gpu
+CAP_IO kitty_push_u32
+CAP_IO send_pty_key
+CAP_IO apply_font_zoom
+CAP_IO handle_x11_event
+CAP_IO run_headless
+CAP_IO handle_wayland_events
+CAP_IO run_interactive
+CAP_IO main
+
+[UNVERIFIED_AXIOMS]
+RAW_PTR hw_fill_u64 -> ptr_write_u64
+RAW_PTR hw_fill_u64 -> ptr_write_u64
+RAW_PTR hw_fill_u64 -> ptr_write_u64
+RAW_PTR hw_fill_u64 -> ptr_write_u64
+RAW_PTR hw_ascii_blast -> ptr_read_u64
+RAW_PTR hw_ascii_blast -> ptr_write_u64
+RAW_PTR hw_ascii_blast -> ptr_write_u64
+RAW_PTR hw_ascii_blast -> ptr_write_u64
+RAW_PTR vt_init -> ptr_of
+RAW_PTR vt_init -> ptr_of
+RAW_PTR vt_init -> ptr_of
+RAW_PTR vt_init -> ptr_of
+RAW_PTR vt_row_materialize_left -> ptr_of
+RAW_PTR vt_scroll_up -> ptr_of
+RAW_PTR vt_scroll_up -> ptr_of
+RAW_PTR vt_apply_sgr -> ptr_of
+RAW_PTR vt_apply_sgr -> ptr_of
+RAW_PTR vt_apply_sgr -> ptr_read_u32
+RAW_PTR vt_apply_sgr -> ptr_read_u32
+RAW_PTR vt_put_unicode -> ptr_of
+RAW_PTR vt_exec_rect -> ptr_write_u16
+RAW_PTR vt_exec_rect -> ptr_write_u32
+RAW_PTR vt_exec_rect -> ptr_read_u32
+RAW_PTR vt_save_cursor -> ptr_of
+RAW_PTR vt_save_cursor -> ptr_of
+RAW_PTR vt_restore_cursor -> ptr_read_u8
+RAW_PTR vt_restore_cursor -> ptr_read_u32
+RAW_PTR vt_restore_cursor -> ptr_read_u8
+RAW_PTR vt_restore_cursor -> ptr_read_u8
+RAW_PTR vt_exec_winops -> ptr_write_u64
+RAW_PTR vt_exec_winops -> ptr_of
+RAW_PTR vt_exec_winops -> ptr_of
+RAW_PTR vt_exec_winops -> ptr_read_u8
+FFI_AXIOM vt_exec_winops -> ffi_invoke
+RAW_PTR vt_exec_csi -> ptr_read_u32
+RAW_PTR vt_exec_csi -> ptr_read_u32
+RAW_PTR vt_exec_csi -> ptr_read_u16
+RAW_PTR vt_exec_csi -> ptr_read_u32
+RAW_PTR vt_exec_esc -> ptr_read_u32
+RAW_PTR vt_exec_esc -> ptr_read_u32
+RAW_PTR vt_feed_decstbm_ascii -> ptr_of
+RAW_PTR vt_feed_decstbm_ascii -> ptr_read_u32
+RAW_PTR vt_parse_rgb -> ptr_read_u8
+RAW_PTR vt_parse_rgb -> ptr_read_u8
+RAW_PTR vt_parse_rgb -> ptr_read_u8
+RAW_PTR vt_parse_rgb -> ptr_read_u8
+RAW_PTR vt_scroll_crlf_4reg -> ptr_of
+RAW_PTR vt_scroll_crlf_4reg -> ptr_read_u16
+RAW_PTR vt_scroll_crlf_4reg -> ptr_of
+RAW_PTR vt_scroll_crlf_4reg -> ptr_write_u64
+RAW_PTR vt_ascii_flood_compact -> ptr_of
+RAW_PTR vt_ascii_flood_compact -> ptr_read_u8
+RAW_PTR vt_ascii_flood_compact -> ptr_read_u8
+FFI_AXIOM vt_ascii_flood_compact -> ffi_invoke
+RAW_PTR vt_ascii_flood_compact -> ptr_of
+FFI_AXIOM vt_ascii_flood_compact -> ffi_invoke
+RAW_PTR vt_utf8_bmp_fast -> ptr_of
+RAW_PTR vt_utf8_bmp_fast -> ptr_of
+RAW_PTR vt_utf8_bmp_fast -> ptr_read_u32
+RAW_PTR vt_utf8_bmp_fast -> ptr_write_u16
+RAW_PTR vt_utf8_scroll_4reg -> ptr_of
+RAW_PTR vt_utf8_scroll_4reg -> ptr_of
+RAW_PTR vt_utf8_scroll_4reg -> ptr_read_u32
+RAW_PTR vt_utf8_scroll_4reg -> ptr_write_u16
+FFI_AXIOM vt_utf8_scroll_4reg -> ffi_dlsym
+FFI_AXIOM vt_utf8_scroll_4reg -> ffi_invoke
+RAW_PTR vt_avx_blast_live -> ptr_write_u64
+RAW_PTR vt_avx_blast_live -> ptr_read_u8
+RAW_PTR vt_avx_blast_live -> ptr_write_u64
+RAW_PTR vt_avx_blast_live -> ptr_read_u8
+RAW_PTR vt_feed_ascii_scroll -> ptr_of
+RAW_PTR vt_feed_ascii_scroll -> ptr_read_u8
+RAW_PTR vt_feed_ascii_scroll -> ptr_read_u8
+RAW_PTR vt_feed_ascii_scroll -> ptr_of
+FFI_AXIOM vt_feed_ascii_scroll -> ffi_invoke
+FFI_AXIOM vt_feed_ascii_scroll -> ffi_invoke
+FFI_AXIOM vt_feed_ascii_scroll -> ffi_invoke
+RAW_PTR vt_feed_ascii_fast -> ptr_of
+RAW_PTR vt_feed_ascii_fast -> ptr_of
+RAW_PTR vt_feed_ascii_fast -> ptr_of
+RAW_PTR vt_feed_ascii_fast -> ptr_of
+FFI_AXIOM vt_feed_ascii_fast -> ffi_invoke
+FFI_AXIOM vt_feed_ascii_fast -> ffi_invoke
+FFI_AXIOM vt_feed_ascii_fast -> ffi_invoke
+RAW_PTR vt_csi_loop_4reg -> ptr_of
+RAW_PTR vt_csi_loop_4reg -> ptr_read_u8
+RAW_PTR vt_csi_loop_4reg -> ptr_read_u32
+RAW_PTR vt_csi_loop_4reg -> ptr_read_u8
+RAW_PTR vt_feed_csi_fast -> ptr_of
+RAW_PTR vt_feed_csi_fast -> ptr_of
+RAW_PTR vt_feed_csi_fast -> ptr_read_u32
+RAW_PTR vt_feed_csi_fast -> ptr_read_u32
+FFI_AXIOM vt_feed_csi_fast -> ffi_invoke
+RAW_PTR vt_utf8_cjk_run -> ptr_of
+RAW_PTR vt_utf8_cjk_run -> ptr_of
+RAW_PTR vt_utf8_cjk_run -> ptr_read_u32
+RAW_PTR vt_utf8_cjk_run -> ptr_write_u64
+RAW_PTR vt_utf8_box_run -> ptr_read_u32
+RAW_PTR vt_utf8_box_run -> ptr_write_u64
+RAW_PTR vt_feed_utf8_fast -> ptr_of
+RAW_PTR vt_feed_utf8_fast -> ptr_of
+RAW_PTR vt_feed_utf8_fast -> ptr_of
+RAW_PTR vt_feed_utf8_fast -> ptr_of
+RAW_PTR vt_feed -> ptr_of
+RAW_PTR vt_feed -> ptr_of
+RAW_PTR vt_feed -> ptr_of
+RAW_PTR vt_feed -> ptr_of
+FFI_AXIOM hw_gpu_prepare_env -> ffi_dlsym
+FFI_AXIOM hw_gpu_prepare_env -> ffi_dlsym
+FFI_AXIOM hw_gpu_prepare_env -> ffi_invoke
+FFI_AXIOM hw_gpu_prepare_env -> ffi_invoke
+FFI_AXIOM hw_gpu_prepare_env -> ffi_invoke
+FFI_AXIOM hw_gpu_prepare_env -> ffi_invoke
+FFI_AXIOM hw_gpu_prepare_env -> ffi_invoke
+FFI_AXIOM hw_gpu_prepare_env -> ffi_invoke
+FFI_AXIOM hw_gpu_fallback_unpin -> ffi_dlsym
+FFI_AXIOM hw_gpu_fallback_unpin -> ffi_invoke
+RAW_PTR os_cstr_eq -> ptr_read_u8
+RAW_PTR os_cstr_eq -> ptr_read_u8
+RAW_PTR os_ev_push -> ptr_of
+RAW_PTR os_ev_push -> ptr_write_u8
+RAW_PTR os_ev_push -> ptr_read_u8
+RAW_PTR os_ev_push -> ptr_write_u8
+FFI_AXIOM wl_cb_kb_keymap -> ffi_invoke
+FFI_AXIOM wl_cb_kb_keymap -> ffi_invoke
+FFI_AXIOM wl_cb_kb_keymap -> ffi_invoke
+FFI_AXIOM wl_cb_kb_keymap -> ffi_invoke
+FFI_AXIOM wl_cb_kb_key -> ffi_invoke
+RAW_PTR wl_cb_kb_key -> ptr_of
+FFI_AXIOM wl_cb_kb_key -> ffi_invoke
+FFI_AXIOM wl_cb_kb_key -> ffi_invoke
+FFI_AXIOM wl_cb_kb_key -> ffi_invoke
+FFI_AXIOM wl_cb_kb_key -> ffi_invoke
+FFI_AXIOM wl_cb_kb_mods -> ffi_invoke
+FFI_AXIOM wl_cb_seat_caps -> ffi_invoke
+FFI_AXIOM wl_cb_seat_caps -> ffi_invoke
+RAW_PTR wl_cb_seat_caps -> ptr_of
+FFI_AXIOM wl_cb_wm_ping -> ffi_invoke
+FFI_AXIOM wl_cb_xdg_surf_cfg -> ffi_invoke
+RAW_PTR wl_cb_reg_global -> ptr_of
+FFI_AXIOM wl_cb_reg_global -> ffi_invoke
+RAW_PTR wl_cb_reg_global -> ptr_of
+FFI_AXIOM wl_cb_reg_global -> ffi_invoke
+RAW_PTR wl_cb_reg_global -> ptr_of
+FFI_AXIOM wl_cb_reg_global -> ffi_invoke
+RAW_PTR wl_cb_reg_global -> ptr_of
+FFI_AXIOM wl_cb_reg_global -> ffi_invoke
+FFI_AXIOM wl_cb_reg_global -> ffi_invoke
+RAW_PTR os_wl_init_xdg_ifaces -> ptr_of
+RAW_PTR os_wl_init_xdg_ifaces -> ptr_of
+RAW_PTR os_wl_init_xdg_ifaces -> ptr_of
+RAW_PTR os_wl_init_xdg_ifaces -> ptr_of
+FFI_AXIOM os_wl_init_xdg_ifaces -> fn_cb_ptr
+FFI_AXIOM os_wl_init_xdg_ifaces -> fn_cb_ptr
+FFI_AXIOM os_wl_init_xdg_ifaces -> fn_cb_ptr
+FFI_AXIOM os_wl_init_xdg_ifaces -> fn_cb_ptr
+FFI_AXIOM os_wl_init_xdg_ifaces -> fn_cb_ptr
+FFI_AXIOM os_wl_init_xdg_ifaces -> fn_cb_ptr
+FFI_AXIOM os_wl_init_xdg_ifaces -> fn_cb_ptr
+FFI_AXIOM os_wl_init_xdg_ifaces -> fn_cb_ptr
+FFI_AXIOM os_wl_init_xdg_ifaces -> fn_cb_ptr
+FFI_AXIOM os_wl_init_xdg_ifaces -> fn_cb_ptr
+FFI_AXIOM os_wl_init_xdg_ifaces -> fn_cb_ptr
+FFI_AXIOM os_wl_init_xdg_ifaces -> fn_cb_ptr
+FFI_AXIOM os_win_open_wayland -> ffi_dlopen
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlopen
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_dlsym
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+RAW_PTR os_win_open_wayland -> ptr_of
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+RAW_PTR os_win_open_wayland -> ptr_of
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+RAW_PTR os_win_open_wayland -> ptr_of
+RAW_PTR os_win_open_wayland -> ptr_of
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+FFI_AXIOM os_win_open_wayland -> ffi_invoke
+FFI_AXIOM os_win_poll_wayland -> ffi_invoke
+FFI_AXIOM os_win_poll_wayland -> ffi_invoke
+FFI_AXIOM os_win_poll_wayland -> ffi_invoke
+RAW_PTR os_win_poll_wayland -> ptr_of
+RAW_PTR os_win_poll_wayland -> ptr_write_u32
+RAW_PTR os_win_poll_wayland -> ptr_write_u16
+RAW_PTR os_win_poll_wayland -> ptr_write_u16
+FFI_AXIOM os_win_poll_wayland -> ffi_invoke
+FFI_AXIOM os_win_poll_wayland -> ffi_invoke
+FFI_AXIOM os_win_poll_wayland -> ffi_invoke
+FFI_AXIOM os_win_poll_wayland -> ffi_invoke
+FFI_AXIOM os_win_poll_wayland -> ffi_invoke
+FFI_AXIOM os_win_detect_backend -> ffi_dlsym
+FFI_AXIOM os_win_detect_backend -> ffi_invoke
+RAW_PTR os_win_detect_backend -> ptr_read_u8
+FFI_AXIOM os_win_detect_backend -> ffi_invoke
+RAW_PTR os_win_detect_backend -> ptr_read_u8
+RAW_PTR os_win_create_vk_surface -> ptr_of
+RAW_PTR os_win_create_vk_surface -> ptr_write_u64
+RAW_PTR os_win_create_vk_surface -> ptr_write_u64
+RAW_PTR os_win_create_vk_surface -> ptr_write_u64
+FFI_AXIOM os_win_create_vk_surface -> ffi_dlsym
+FFI_AXIOM os_win_create_vk_surface -> ffi_invoke
+FFI_AXIOM os_win_create_vk_surface -> ffi_dlsym
+FFI_AXIOM os_win_create_vk_surface -> ffi_invoke
+FFI_AXIOM call0 -> ffi_invoke
+FFI_AXIOM call1 -> ffi_invoke
+FFI_AXIOM call2 -> ffi_invoke
+FFI_AXIOM call3 -> ffi_invoke
+FFI_AXIOM call4 -> ffi_invoke
+FFI_AXIOM call5 -> ffi_invoke
+FFI_AXIOM call_fa -> ffi_call
+RAW_PTR call_fa -> ptr_of
+RAW_PTR init_child_env -> ptr_of
+RAW_PTR init_child_env -> ptr_of
+RAW_PTR init_child_env -> ptr_read_u64
+RAW_PTR init_child_env -> ptr_read_u8
+FFI_AXIOM load_libs -> ffi_dlopen
+RAW_PTR load_libs -> ptr_of
+FFI_AXIOM load_libs -> ffi_dlsym
+RAW_PTR load_libs -> ptr_of
+FFI_AXIOM load_libs -> ffi_dlsym
+RAW_PTR load_libs -> ptr_of
+FFI_AXIOM load_libs -> ffi_dlopen
+RAW_PTR load_libs -> ptr_of
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM load_libs -> ffi_dlsym
+FFI_AXIOM atlas_raster_slot -> ffi_invoke
+RAW_PTR atlas_raster_slot -> ptr_read_u64
+RAW_PTR atlas_raster_slot -> ptr_read_u32
+RAW_PTR atlas_raster_slot -> ptr_read_u32
+RAW_PTR atlas_raster_slot -> ptr_read_u32
+FFI_AXIOM atlas_ensure_ft -> ffi_dlopen
+RAW_PTR atlas_ensure_ft -> ptr_of
+FFI_AXIOM atlas_ensure_ft -> ffi_dlsym
+RAW_PTR atlas_ensure_ft -> ptr_of
+FFI_AXIOM atlas_ensure_ft -> ffi_dlsym
+RAW_PTR atlas_ensure_ft -> ptr_of
+FFI_AXIOM atlas_ensure_ft -> ffi_dlsym
+RAW_PTR atlas_ensure_ft -> ptr_of
+FFI_AXIOM atlas_ensure_ft -> ffi_dlsym
+FFI_AXIOM atlas_ensure_ft -> ffi_dlsym
+RAW_PTR atlas_ensure_bold -> ptr_of
+RAW_PTR atlas_ensure_bold -> ptr_of
+RAW_PTR atlas_ensure_cjk -> ptr_of
+RAW_PTR atlas_ensure_cjk -> ptr_of
+RAW_PTR atlas_ensure_cjk -> ptr_of
+RAW_PTR atlas_ensure_cjk -> ptr_of
+RAW_PTR vk_find_mem -> ptr_of
+RAW_PTR vk_upload_atlas_gpu -> ptr_of
+RAW_PTR vk_upload_atlas_gpu -> ptr_of
+FFI_AXIOM vk_upload_atlas_gpu -> ffi_invoke
+RAW_PTR vk_upload_atlas_gpu -> ptr_of
+FFI_AXIOM vk_upload_atlas_gpu -> ffi_invoke
+RAW_PTR vk_upload_atlas_gpu -> ptr_of
+FFI_AXIOM vk_upload_atlas_gpu -> ffi_invoke
+RAW_PTR vk_build_graphics_pipeline -> ptr_of
+RAW_PTR vk_build_graphics_pipeline -> ptr_of
+RAW_PTR vk_build_graphics_pipeline -> ptr_of
+RAW_PTR vk_build_graphics_pipeline -> ptr_of
+FFI_AXIOM vk_build_graphics_pipeline -> ffi_invoke
+RAW_PTR vk_create_swapchain_fbs -> ptr_of
+RAW_PTR vk_create_swapchain_fbs -> ptr_of
+RAW_PTR vk_create_swapchain_fbs -> ptr_of
+RAW_PTR vk_create_swapchain_fbs -> ptr_of
+RAW_PTR vk_record_static_cbufs -> ptr_of
+RAW_PTR vk_record_static_cbufs -> ptr_of
+RAW_PTR vk_record_static_cbufs -> ptr_write_u32
+RAW_PTR vk_record_static_cbufs -> ptr_of
+FFI_AXIOM vk_record_static_cbufs -> ffi_invoke
+FFI_AXIOM vk_record_static_cbufs -> ffi_invoke
+FFI_AXIOM vk_record_static_cbufs -> ffi_invoke
+FFI_AXIOM vk_record_static_cbufs -> ffi_invoke
+FFI_AXIOM vk_record_static_cbufs -> ffi_invoke
+FFI_AXIOM vk_record_static_cbufs -> ffi_invoke
+FFI_AXIOM vk_record_static_cbufs -> ffi_invoke
+FFI_AXIOM vk_record_static_cbufs -> ffi_invoke
+FFI_AXIOM vk_init_surface_swap -> ffi_invoke
+RAW_PTR vk_init_surface_swap -> ptr_of
+RAW_PTR vk_init_surface_swap -> ptr_of
+RAW_PTR vk_init_surface_swap -> ptr_of
+RAW_PTR vk_init_surface_swap -> ptr_of
+RAW_PTR vk_init_resources -> ptr_of
+RAW_PTR vk_init_resources -> ptr_of
+RAW_PTR vk_init_resources -> ptr_of
+RAW_PTR vk_init_resources -> ptr_of
+FFI_AXIOM vk_init_resources -> ffi_invoke
+FFI_AXIOM vk_init_resources -> ffi_invoke
+RAW_PTR vk_init_pipeline -> ptr_of
+RAW_PTR vk_init_pipeline -> ptr_of
+RAW_PTR vk_init_pipeline -> ptr_of
+RAW_PTR vk_init_pipeline -> ptr_of
+FFI_AXIOM vk_init_pipeline -> ffi_invoke
+FFI_AXIOM vk_init_pipeline -> ffi_invoke
+FFI_AXIOM vk_init_pipeline -> ffi_invoke
+RAW_PTR vk_upload_grid -> ptr_of
+RAW_PTR vk_upload_grid -> ptr_of
+RAW_PTR vk_present_frame -> ptr_of
+FFI_AXIOM vk_present_frame -> ffi_invoke
+FFI_AXIOM vk_present_frame -> ffi_invoke
+RAW_PTR vk_present_frame -> ptr_write_u32
+RAW_PTR vk_present_frame -> ptr_write_u32
+RAW_PTR vk_present_frame -> ptr_write_u32
+FFI_AXIOM vk_present_frame -> ffi_invoke
+FFI_AXIOM vk_present_frame -> ffi_invoke
+FFI_AXIOM vk_present_frame -> ffi_invoke
+FFI_AXIOM vk_present_frame -> ffi_invoke
+RAW_PTR pty_set_winsize -> ptr_of
+RAW_PTR pty_open_master -> ptr_of
+RAW_PTR pty_open_master -> ptr_of
+RAW_PTR bench_pty_one -> ptr_of
+RAW_PTR bench_pty_one -> ptr_of
+RAW_PTR handle_x11_event -> ptr_of
+RAW_PTR handle_x11_event -> ptr_of
+RAW_PTR handle_x11_event -> ptr_of
+FFI_AXIOM handle_x11_event -> ffi_invoke
+FFI_AXIOM handle_x11_event -> ffi_invoke
+FFI_AXIOM handle_x11_event -> ffi_invoke
+RAW_PTR handle_x11_event -> ptr_of
+RAW_PTR run_headless -> ptr_of
+RAW_PTR run_headless -> ptr_of
+RAW_PTR run_headless -> ptr_of
+RAW_PTR run_headless -> ptr_of
+RAW_PTR run_interactive -> ptr_of
+RAW_PTR run_interactive -> ptr_of
+RAW_PTR run_interactive -> ptr_of
+RAW_PTR run_interactive -> ptr_of
+FFI_AXIOM run_interactive -> ffi_invoke
+FFI_AXIOM run_interactive -> ffi_invoke
+FFI_AXIOM run_interactive -> ffi_invoke
+FFI_AXIOM run_interactive -> ffi_invoke
+FFI_AXIOM run_interactive -> ffi_invoke
+FFI_AXIOM run_interactive -> ffi_invoke

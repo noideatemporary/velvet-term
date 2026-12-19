@@ -58,6 +58,17 @@ Every benchmark runs with the full terminal state active (no shortcuts): **10 MB
 - [`platform/hw_cpu.vlv`](platform/hw_cpu.vlv) — `modifier CpuPortable`: runtime `CPUID` AVX2+BMI1 detection (`cpu_has_avx2()`) + portable 64-bit SWAR fallback, with Wall-1 `forbid` laws.
 - [`platform/hw_gpu.vlv`](platform/hw_gpu.vlv) — `modifier GpuPortable`: PCI vendor/device ID auto-ICD routing (Intel Gen7/8 `intel_hasvk_icd.json` vs Gen9+ `intel_icd.json` vs AMD `radeon_icd.json`) + zero-device auto-fallback.
 - [`platform/os_window.vlv`](platform/os_window.vlv) — `modifier OsWindow`: unified native Wayland (`libwayland-client` + `xdg-shell` + `libxkbcommon` + `VK_KHR_wayland_surface`) and X11 (`libX11` + `VK_KHR_xlib_surface`) using Velvet's `fn_cb_ptr()` C-ABI callback trampolines.
+- [`SKILL.md`](SKILL.md) — Drop-in Velvet language guide for AI coding agents & humans (exact syntax, `refines`, `modifier`, `forbid`, API curls).
+- [`THREAT_MODEL.md`](THREAT_MODEL.md) — Explicit Trusted Computing Base (TCB), Wall-1/Wall-2/Wall-3 boundaries, and `vlv_x86_verify` binary checks.
+- [`velvet_term.velvet.axioms`](velvet_term.velvet.axioms) — Machine-generated trust-boundary receipt listing every proved law and every `cap(io)` / FFI axiom in `velvet_term`.
+
+### Machine-Checked Binary Verification (`vlv_x86_verify`)
+
+The published `velvet_term` binary passes our independent Pure-Velvet ELF64/x86-64 binary verifier:
+
+```text
+VERIFIED [x86_64:ok] elf_bytes=213680 text_bytes=200640 funcs=424 align16_frames=121 c_trampolines=12 user_syscalls=120 w_xor_x=OK cpuid_xgetbv=OK
+```
 
 ---
 
